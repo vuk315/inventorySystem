@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inventory Dashboard</title>
+  <link rel="stylesheet" href="style-dashboard.css" />
+  <link rel="stylesheet" href="style-navbar.css"/>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+<body>
+  <header>
+    <nav id="mainNavbar">
+      <div class="logo">📦 Sumadija's Inventory System</div>
+      <div class="hamburger" id="hamburgerToggle">☰</div>
+      <ul class="nav-links">
+        <li><button id="dashboardBtn">📊 Početna</button></li>
+        <li><button id="productsBtn">🛒 Proizvodi</button></li>
+        <li><button id="partnersBtn">🤝 Partneri</button></li>
+        <li><button id="salesBtn">📈 Prodaja</button></li>
+        <li><button id="resetBtn">❌ Resetuj bazu</button></li>
+      </ul>
+      <div class="user-info">
+        <span id="usernameDisplay">👤 Vuk</span>
+        <button id="logoutBtn">🚪 Odjavi se</button>
+      </div>
+    </nav>
+    <div id="welcomeMessage"></div>
+  </header>
+
+  <button id="addProductBtn" class="btn btn-primary">➕ Dodaj proizvod</button>
+  <form id="addProductForm" style="display: none;">
+    <span id="closeAddForm" class="close-btn">✖</span>
+    <input type="text" id="productName" placeholder="Naziv proizvoda" required />
+    <input type="number" id="productPrice" placeholder="Cena" required />
+    <input type="number" id="productStock" placeholder="Zaliha" required />
+    <input type="text" id="productBarcode" placeholder="Barkod" />
+    <input type="number" id="productTax" placeholder="Porez (%)" />
+    <input type="text" id="productDimensions" placeholder="Dimenzije" />
+    <input type="text" id="productOrigin" placeholder="Poreklo" />
+    <input type="text" id="productImage" placeholder="URL slike" />
+    <button type="submit">✅ Dodaj</button>
+  </form>
+
+  <main>
+    <section id="dashboardView" class="view">
+      <section class="card-container" id="cardContainer">
+        <!-- Kartice se dinamički ubacuju -->
+      </section>
+    </section>
+
+    <section id="productsView" class="view" style="display: none;">
+      <h2>🛒 Proizvodi</h2>
+      <table id="productsTable">
+        <thead>
+          <tr>
+            <th>Naziv</th>
+            <th>Cena</th>
+            <th>Zaliha</th>
+            <th>Barkod</th>
+            <th>Porez</th>
+            <th>Dimenzije</th>
+            <th>Poreklo</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Redovi se dinamički ubacuju -->
+        </tbody>
+      </table>
+    </section>
+
+    <section id="salesView" class="view" style="display: none;">
+      <h2>📈 Prodaja</h2>
+
+      <section id="manualSaleEntry">
+        <h3>Unesi prodaju</h3>
+        <form id="saleForm">
+          <label for="productSelect">Proizvod:</label>
+           <select id="productSelect" required></select>
+           <label for="saleQuantity">Količina:</label>
+           <input type="number" id="saleQuantity" min="1" required />
+          <button type="submit">Evidentiraj</button>
+        </form>
+      </section>
+      
+      <article id="salesChartSection">
+        <h2>Dnevna prodaja</h2>
+        <canvas id="dailySalesChart" width="600" height="400"></canvas>
+      </article>
+    </section>
+
+    <section id="partnersView" class="view"  style="display: none;">
+      <h2> 🤝 Partneri</h2>
+      <table id="partnersTable" class="styled-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Naziv</th>
+            <th>Mesto</th>
+            <th>Saradnja RSD</th>
+            <th>PIB</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Redovi partnera se dinamički ubacuju -->
+        </tbody>
+      </table>
+
+      <button id="addPartnerBtn" class="btn-primary">➕ Dodaj novog partnera</button>
+
+      <!-- <h3>Dodaj novog partnera</h3> -->
+      <form id="partnerForm" style="display: none;">
+        <input type="number" id="partnerId" placeholder="ID firme" required />
+        <input type="text" id="partnerName" placeholder="Naziv firme" required />
+        <input type="text" id="partnerPlace" placeholder="Lokacija" required />
+        <input type="number" id="partnerCooperation" placeholder="Saradnja u RSD" required />
+        <input type="number" id="partnerPib" placeholder="PIB firme" required />
+        <button type="submit" class="btn-success">✅ Sačuvaj partnera</button>
+        <button type="button" id="cancelPartnerBtn">❌ Zatvori</button> 
+      </form>
+    </section>
+  </main>
+
+  <div id="editProductModal" class="modal hidden">
+    <div class="modal-content">
+      <span id="closeEditModal" class="close-btn">&times;</span>
+      <h3>Izmeni proizvod</h3>
+      <form id="editProductForm">
+        <label for="editPrice">Nova cena</label>
+        <input type="number" id="editPrice" required />
+
+        <label for="editStock">Novo stanje</label>
+        <input type="number" id="editStock" required />
+
+        <label for="editTax">Vrednost poreza</label>
+        <input type="number" id="editTax" required />
+
+        <label for="editBarcode">Novi barkod</label>
+        <input type="text" id="editBarcode" required />
+
+        <label for="editDimensions">Dimenzije</label>
+        <input type="text" id="editDimensions" required />
+
+        <label for="editOrigin">Poreklo</label>
+        <input type="text" id="editOrigin" required />
+
+        <label for="editImage">URL slike</label>
+        <input type="text" id="editImage" />
+
+        <button type="submit">💾 Sačuvaj izmene</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/dashboard/main.js" type="module"></script>
+  <script src="js/navbar.js" type="module"></script>
+  <script src="js/dashboard/partners.js" type="module"></script>
+  <script  src="js/salesChart.js" type="module"></script>
+</body>
+</html>

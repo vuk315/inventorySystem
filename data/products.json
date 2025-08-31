@@ -1,0 +1,17 @@
+[
+  {"name":"Maxipol (5l)","purchase_price":500,"sale_price":780,"barcode":"8601234567890","tax":20,"dimensions":"15x30x23", "origin":"Srbija","stock":30},
+  {"name":"Maxidis (5l)","purchase_price":990,"sale_price":1550,"barcode":"8600987654321","tax":20,"dimensions":"15x30x23","origin":"Srbija","stock":23},
+  {"name":"Ultradis (5l)","purchase_price":1190,"sale_price":1890,"barcode":"8601112233445","tax":20,"dimensions":"15x30x23","origin":"Srbija","stock":43},
+  {"name":"Sahara","purchase_price":1390,"sale_price":2190,"barcode":"8605566778899","tax":20,"dimensions":"5x10x15","origin":"Srbija","stock":12},
+  {"name":"Cetka 5","purchase_price":120,"sale_price":190,"barcode":"8600001112223","tax":20,"dimensions":"5x1x7","origin":"Kina","stock":50},
+  {"name":"Cetka 3","purchase_price":80,"sale_price":130,"barcode":"8603141592653","tax":20,"dimensions":"3x1x7","origin":"Kina","stock":34},
+  {"name":"Valjak 25cm","purchase_price":330,"sale_price":480,"barcode":"8602718281828","tax":20,"dimensions":"25x3x12","origin":"Kina","stock":20},
+  {"name":"Valjak 30cm","purchase_price":360,"sale_price":580,"barcode":"8609998887776","tax":20,"dimensions":"30x4x12","origin":"Kina","stock":18},
+  {"name":"Merdevine 4","purchase_price":3490,"sale_price":5490,"barcode":"8601233211230","tax":20,"dimensions":"40x5x200","origin":"Srbija","stock":4},
+  {"name":"PVC pletivo 5x5","purchase_price":140,"sale_price":220,"barcode":"8604566544561","tax":20,"dimensions":"30x30x120","origin":"Srbija","stock":10},
+  {"name":"Mesalica beton","purchase_price":26200,"sale_price":46000,"barcode":"8607899877892","tax":20,"dimensions":"100x100x100","origin":"Hrvatska","stock":3},
+  {"name":"Ekser 10","purchase_price":110,"sale_price":198,"barcode":"8601123581321","tax":20,"dimensions":"20x10x8","origin":"Srbija","stock":50},
+  {"name":"Testera beton","purchase_price":1790,"sale_price":2790,"barcode":"8602468101214","tax":20,"dimensions":"12x1x72","origin":"Czech Republic","stock":2},
+  {"name":"Stak.balon 54l","purchase_price":1450,"sale_price":2390,"barcode":"8600009998881","tax":20,"dimensions":"54x32x66","origin":"Italia","stock":100},
+  {"name":"Recca brus.ploc","purchase_price":110,"sale_price":180,"barcode":"8603332221116","tax":20,"dimensions":"115x11x1","origin":"Austria","stock":123}
+]

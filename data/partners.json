@@ -1,0 +1,52 @@
+[
+    {
+      "id": 1,
+      "name": "TechNova d.o.o.",
+      "place": "Beograd",
+      "cooperation": 1250000,
+      "pib": 102345678
+    },
+    {
+      "id": 2,
+      "name": "EcoPack Solutions",
+      "place": "Novi Sad",
+      "cooperation": 980000,
+      "pib": 109876543
+    },
+    {
+      "id": 3,
+      "name": "LogiTrans Balkan",
+      "place": "Niš",
+      "cooperation": 1575000,
+      "pib": 100112233
+    },
+    {
+      "id": 4,
+      "name": "GreenTech Systems",
+      "place": "Kraljevo",
+      "cooperation": 875000,
+      "pib": 108888888
+    },
+    {
+        "id": 5,
+        "name": "Elektromont",
+        "place": "Beograd",
+        "cooperation": 12875000,
+        "pib": 102882898
+    },
+    {
+        "id": 6,
+        "name": "Prvi Partizan",
+        "place": "Užice",
+        "cooperation": 10002000,
+        "pib": 107968088
+    },
+    {
+        "id": 7,
+        "name": "Largo",
+        "place": "Užice",
+        "cooperation": 1290000,
+        "pib": 100981808
+    }
+  ]
+  

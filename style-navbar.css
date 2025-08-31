@@ -1,0 +1,335 @@
+*{
+    box-sizing: border-box;
+}
+html{
+    height: 100%;
+}
+body{
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+#mainNavbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+    align-items: center;
+    background-color: #1e1e2f;
+    padding: 12px 24px;
+    color: white;
+    font-family: 'Segoe UI', sans-serif;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  }
+  
+  .logo {
+    font-size: 20px;
+    font-weight: bold;
+  }
+  
+  .nav-links {
+    display: flex;
+    gap: 12px;
+    list-style: none;
+    flex-wrap: wrap;
+    /* justify-content: center; */
+  }
+  
+  .nav-links button {
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 15px;
+    padding: 8px 12px;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: background-color 0.3s ease;
+  }
+  
+  .nav-links button:hover {
+    background-color: #2e2e42;
+  }
+  
+  .user-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  
+  #logoutBtn {
+    background-color: #dc3545;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+  
+  #logoutBtn:hover {
+    background-color: #b02a37;
+  }
+  .hamburger {
+    display: none; /* sakriveno po defaultu */
+  }
+  
+  
+/* Modal background */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+/* Sakrivanje modala */
+.hidden {
+  display: none;
+}
+
+/* Modal content */
+.modal-content {
+  background-color: #fff;
+  padding: 2rem;
+  border-radius: 8px;
+  width: 100%;
+  max-width: 400px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  position: relative;
+}
+
+/* Zatvori dugme */
+.close-btn {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: #555;
+}
+
+/* Naslov */
+.modal-content h3 {
+  margin-bottom: 1.5rem;
+  font-size: 1.25rem;
+  color: #333;
+}
+
+/* Forma */
+#editProductForm label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+  color: #444;
+}
+
+#editProductForm input {
+  width: 100%;
+  padding: 0.5rem;
+  margin-bottom: 1.2rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 1rem;
+}
+
+/* Submit dugme */
+#editProductForm button {
+  width: 100%;
+  padding: 0.75rem;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+ #editProductForm button:hover {
+  background-color: #0056b3;
+ }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+   @media (max-width: 600px) {
+    #mainNavbar {
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 16px;
+    }
+  
+    .hamburger {
+      display: block;
+      font-size: 24px;
+      cursor: pointer;
+      color: white;
+      margin-top: 8px;
+    }
+  
+    .nav-links {
+      display: none;
+      flex-direction: column;
+      width: 100%;
+      margin-top: 12px;
+      padding-left: 0;
+    }
+  
+    .nav-links.active {
+      display: flex;
+    }
+  
+    .nav-links button {
+      width: 100%;
+      text-align: left;
+      padding: 10px 16px;
+      background-color: #2e2e42;
+      border: none;
+      color: white;
+      border-radius: 4px;
+      margin-bottom: 6px;
+    }
+  
+    .user-info {
+      flex-direction: column;
+      align-items: flex-start;
+      width: 100%;
+      margin-top: 12px;
+    }
+  
+    .modal-content {
+      width: 90%;
+      padding: 1.5rem;
+      border-radius: 6px;
+    }
+  
+    .modal-content h3 {
+      font-size: 1.1rem;
+      text-align: center;
+    }
+  
+    #editProductForm label {
+      font-size: 0.95rem;
+    }
+  
+    #editProductForm input {
+      font-size: 1rem;
+      padding: 0.6rem;
+    }
+  
+    #editProductForm button {
+      font-size: 1rem;
+      padding: 0.8rem;
+    }
+  
+    .close-btn {
+      font-size: 1.8rem;
+      top: 0.5rem;
+      right: 0.5rem;
+    }
+  }
+  @media (min-width: 601px) and (max-width: 900px) {
+    #mainNavbar {
+      flex-direction: row;
+      justify-content: space-between;
+      padding: 20px;
+    }
+  
+    .nav-links {
+      flex-direction: row;
+      gap: 12px;
+      margin-top: 0;
+    }
+  
+    .nav-links button {
+      padding: 10px 14px;
+      font-size: 0.95rem;
+    }
+  
+    .user-info {
+      flex-direction: row;
+      justify-content: flex-end;
+      gap: 12px;
+    }
+  
+    .modal-content {
+      width: 80%;
+      padding: 2rem;
+      border-radius: 8px;
+    }
+  
+    .modal-content h3 {
+      font-size: 1.3rem;
+    }
+  
+    #editProductForm input {
+      font-size: 1.05rem;
+      padding: 0.7rem;
+    }
+  
+    #editProductForm button {
+      font-size: 1.05rem;
+      padding: 0.9rem;
+    }
+  }
+  @media (min-width: 901px) and (max-width: 1280px) {
+    #mainNavbar {
+      padding: 24px 48px;
+    }
+  
+    .nav-links {
+      gap: 16px;
+    }
+  
+    .nav-links button {
+      padding: 12px 18px;
+      font-size: 1rem;
+    }
+  
+    .user-info {
+      gap: 16px;
+    }
+  
+    .modal-content {
+      width: 60%;
+      padding: 2.5rem;
+      border-radius: 10px;
+    }
+  
+    .modal-content h3 {
+      font-size: 1.4rem;
+    }
+  
+    #editProductForm input {
+      font-size: 1.1rem;
+      padding: 0.8rem;
+    }
+  
+    #editProductForm button {
+      font-size: 1.1rem;
+      padding: 1rem;
+    }
+  }
+      
